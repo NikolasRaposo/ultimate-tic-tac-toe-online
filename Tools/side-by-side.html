@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two players, one page</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #10121b; color: #8c94b0; font: 14px system-ui, sans-serif; }
+  .row { display: flex; gap: 12px; height: calc(100% - 32px); padding: 0 12px 12px; box-sizing: border-box; }
+  .player { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .player span { padding: 8px 0 6px; }
+  iframe { flex: 1; width: 100%; border: 1px solid #2e3348; border-radius: 10px; background: #10121b; }
+</style>
+</head>
+<body>
+  <!-- Copy next to the WebGL build's index.html. Each frame gets ?p=, so each is its own player
+       (iframes on one page share sessionStorage otherwise). -->
+  <div class="row">
+    <div class="player"><span>Player A</span><iframe src="index.html?p=a" allow="clipboard-write"></iframe></div>
+    <div class="player"><span>Player B</span><iframe src="index.html?p=b" allow="clipboard-write"></iframe></div>
+  </div>
+</body>
+</html>
