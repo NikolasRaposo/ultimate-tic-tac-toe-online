@@ -18,8 +18,12 @@ namespace UTTT {
 
         /// <summary>Relay protocol shared by every peer. Browsers can only speak WebSockets.</summary>
         private const string RelayProtocol = "wss";
-        /// <summary>Host plus one guest.</summary>
-        private const int MaxGuests = 1;
+        /// <summary>
+        /// One guest seat plus one spare Relay slot: a returning guest can connect while Relay still
+        /// holds its old connection, and a third visitor reaches connection approval, which refuses
+        /// them with a readable reason instead of a transport error.
+        /// </summary>
+        private const int MaxGuests = 2;
 
         private static Task signInTask;
 

@@ -44,6 +44,7 @@ namespace UTTT {
         private readonly List<ulong> staleClients = new List<ulong>();
         private double now;
         private double nextCountdownBroadcast;
+        private double nextRemember;
 
         // Client only.
         private bool leaving;
@@ -88,6 +89,8 @@ namespace UTTT {
 
         public static async System.Threading.Tasks.Task<OnlineMatch> JoinAsync(MonoBehaviour runner, string roomCode) {
             roomCode = roomCode.Trim().ToUpperInvariant();
+            // Sign in before building the payload: it carries the player id.
+            await OnlineServices.EnsureSignedInAsync();
             var match = new OnlineMatch(runner, false, roomCode);
             OnlineServices.GetOrCreateNetworkManager();
             match.Hook();
@@ -217,11 +220,13 @@ namespace UTTT {
 
             // Client: our own connection ended.
             if (leaving) return;
+            // Our own approval reasons are plain sentences; transport-level ones look like "[Disconnect Event]...".
             string reason = Net.DisconnectReason;
-            if (!string.IsNullOrEmpty(reason)) {
+            bool generic = string.IsNullOrEmpty(reason) || reason.StartsWith("[");
+            if (!generic) {
                 Close(reason);
             } else if (!hasSnapshot) {
-                Close("Could not join the room.");
+                Close("Could not join. The room is full or no longer exists.");
             } else {
                 BeginReconnect();
             }
@@ -337,7 +342,14 @@ namespace UTTT {
 
         public override void Tick(double time) {
             now = time;
-            if (!isHost) return;
+            if (!isHost) {
+                // Keep "I was in this room just now" fresh, so a reload rejoins automatically.
+                if (!leaving && Net != null && Net.IsConnectedClient && now >= nextRemember) {
+                    nextRemember = now + 2;
+                    Remember();
+                }
+                return;
+            }
             session.Tick(now);
             // Keep the guest's countdown moving while a seat is held.
             if (session.DisconnectedSeat >= 0 && now >= nextCountdownBroadcast) {

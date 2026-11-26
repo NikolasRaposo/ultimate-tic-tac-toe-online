@@ -41,8 +41,13 @@
 
 /* ---------- Menu ---------- */
 
+.menu-card > * {
+    flex-shrink: 0;
+}
+
 .menu-card {
     width: 100%;
+    flex-shrink: 0;
     max-width: 520px;
     margin-top: 24px;
     padding: 24px;
@@ -269,7 +274,6 @@
     background-color: rgb(30, 33, 48);
     border-width: 3px;
     border-color: rgba(0, 0, 0, 0);
-    transition-duration: 0.15s;
 }
 
 .small-board.playable .small-inner {

@@ -442,6 +442,9 @@ PlayerSettings:
   - m_BuildTarget: Standalone
     m_StaticBatching: 1
     m_DynamicBatching: 0
+  - m_BuildTarget: WebGL
+    m_StaticBatching: 0
+    m_DynamicBatching: 0
   m_BuildTargetShaderSettings: []
   m_BuildTargetGraphicsJobs: []
   m_BuildTargetGraphicsJobMode: []
@@ -711,7 +714,7 @@ PlayerSettings:
   webGLDebugSymbols: 0
   webGLEmscriptenArgs: 
   webGLModulesDirectory: 
-  webGLTemplate: APPLICATION:Default
+  webGLTemplate: PROJECT:Responsive
   webGLAnalyzeBuildSize: 0
   webGLUseEmbeddedResources: 0
   webGLCompressionFormat: 0
@@ -844,11 +847,11 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 2
   windowsGamepadBackendHint: 0
-  cloudProjectId: db2f865a-b01d-4da8-a455-1b9facc28b54
+  cloudProjectId: 42e7cfeb-ba6d-481e-b1b8-e6340d3ebc33
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: TicTacToeMultiplayer
-  organizationId: nikolasraposo_unity
+  projectName: ultimate-tic-tac-toe-online
+  organizationId: 39804a4a-b801-4d41-0000-04402a20f375
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}

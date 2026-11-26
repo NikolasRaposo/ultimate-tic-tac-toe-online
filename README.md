@@ -22,7 +22,7 @@ Online multiplayer **Ultimate Tic-Tac-Toe** that runs in the browser: create a r
 - **Rematch and session score.** Both players must accept; the starting side alternates;
   wins, losses and draws are kept for the session.
 - **Local bot** for visitors who are alone, running the same session code as the host.
-- **EditMode tests** for rules, session (seats, reconnect, forfeit, rematch), snapshot
+- **29 EditMode tests** for rules, session (seats, reconnect, forfeit, rematch), snapshot
   serialization and the bot.
 - **New UI** in UI Toolkit, built in code, readable on a phone.
 - Upgraded from Unity 6000.0.42f1 to **6000.3.9f1**, NGO 2.2 to 2.14, Multiplayer Services 1.1 to 2.5.
@@ -62,11 +62,26 @@ how a reloaded tab gets its seat back.
 | `uttt.snapshot` | host → guest | `MatchSnapshot` bytes |
 | `uttt.closing` | host → guest | — (host left) |
 
+### Verified in the WebGL build
+
+Two players in one browser (`Tools/side-by-side.html`, one iframe per player) over Unity Relay:
+
+| Check | Result |
+|---|---|
+| Create a room, join by code | Works; moves show on both sides within a frame or two |
+| Move validation | Only the highlighted board accepts clicks; the host rejects anything else |
+| Guest reloads the page mid-game | Rejoins the same seat automatically with the full board |
+| Guest gone longer | Host pauses with a countdown; rejoining by code within 30 s resumes the game |
+| Third player with the code | Refused: "This room already has two players." |
+| Game over and rematch | Both must accept; score kept (1-0), the other side starts |
+| Play vs Bot | Works offline, no services needed |
+
 ### Limits (on purpose, for a demo)
 
 - The host is a player's browser (Relay, no dedicated server). **If the host leaves, the room ends.**
   Host migration is out of scope.
-- Two seats per room; a third player is refused at connection approval.
+- Two seats per room; a third player is refused at connection approval. The Relay allocation
+  keeps one spare slot so a returning guest can connect before Relay drops its old connection.
 
 ## Run it
 
