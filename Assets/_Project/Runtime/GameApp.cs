@@ -40,6 +40,7 @@ namespace UTTT {
         private VisualElement boardHost, macro;
         private readonly VisualElement[] smallBoards = new VisualElement[9];
         private readonly VisualElement[] smallWinners = new VisualElement[9];
+        private readonly VisualElement[] smallInners = new VisualElement[9];
         private readonly VisualElement[] cells = new VisualElement[81];
 
         // Game over
@@ -185,6 +186,19 @@ namespace UTTT {
                 smallBoards[b].EnableInClassList("playable", playable || waitingPlayable);
                 smallBoards[b].EnableInClassList("closed", closed && (winningLine == null || Array.IndexOf(winningLine, b) < 0));
                 smallBoards[b].EnableInClassList("winning", winningLine != null && Array.IndexOf(winningLine, b) >= 0);
+                // Inline styles: unambiguous, and they don't depend on selector specificity.
+                bool winning = winningLine != null && Array.IndexOf(winningLine, b) >= 0;
+                VisualElement inner = smallInners[b];
+                Color border = winning ? new Color32(102, 220, 150, 255)
+                             : playable ? new Color32(255, 214, 102, 255)
+                             : waitingPlayable ? new Color32(120, 130, 170, 255)
+                             : new Color(0, 0, 0, 0);
+                inner.style.borderTopColor = border;
+                inner.style.borderBottomColor = border;
+                inner.style.borderLeftColor = border;
+                inner.style.borderRightColor = border;
+                inner.style.backgroundColor = playable ? new Color32(44, 48, 72, 255) : new Color32(30, 33, 48, 255);
+                inner.style.opacity = closed && !winning ? 0.4f : 1f;
                 smallWinners[b].style.backgroundImage = MarkTexture(result.Winner());
                 smallWinners[b].style.display = result == BoardResult.XWon || result == BoardResult.OWon ? DisplayStyle.Flex : DisplayStyle.None;
 
@@ -196,6 +210,9 @@ namespace UTTT {
                     cell.EnableInClassList("empty", mark == Mark.None);
                     cell.EnableInClassList("mine", playable);
                     cell.EnableInClassList("last", i == board.LastMove);
+                    cell.style.backgroundColor = i == board.LastMove ? new Color32(96, 84, 40, 255)
+                                               : playable && mark == Mark.None ? new Color32(58, 64, 92, 255)
+                                               : new Color32(46, 51, 72, 255);
                 }
             }
 
@@ -404,6 +421,7 @@ namespace UTTT {
                 small.Add(winner);
                 smallBoards[b] = small;
                 smallWinners[b] = winner;
+                smallInners[b] = inner;
                 macro.Add(small);
             }
             boardHost.Add(macro);

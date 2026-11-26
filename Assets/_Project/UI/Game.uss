@@ -144,6 +144,8 @@
 }
 
 .footer {
+    width: 100%;
+    max-width: 520px;
     margin-top: 16px;
     font-size: 14px;
     color: rgb(100, 108, 136);
@@ -156,6 +158,7 @@
 .top-bar {
     width: 100%;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 8px;

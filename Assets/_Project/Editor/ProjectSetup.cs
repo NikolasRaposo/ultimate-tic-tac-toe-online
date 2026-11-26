@@ -80,6 +80,7 @@ namespace UTTT.EditorTools {
             PlayerSettings.companyName = "Nikolas Raposo";
             PlayerSettings.productName = "Ultimate Tic-Tac-Toe Online";
             PlayerSettings.runInBackground = true;
+            PlayerSettings.WebGL.template = "PROJECT:Responsive";
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
             // Lets the build run from any static host, even one that doesn't send Content-Encoding: br.
             PlayerSettings.WebGL.decompressionFallback = true;
