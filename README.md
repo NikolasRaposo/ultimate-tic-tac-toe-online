@@ -1,5 +1,7 @@
 # Ultimate Tic-Tac-Toe Online
 
+**[▶ Play in your browser](https://nikolasraposo-portfolio.vercel.app/projetos/tic-tac-toe-multiplayer/#play)**
+
 Online multiplayer **Ultimate Tic-Tac-Toe** that runs in the browser: create a room, send the
 6-character code (or the invite link) to a friend, and play. Playing alone? There is a local bot.
 
